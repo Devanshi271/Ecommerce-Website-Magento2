@@ -1,0 +1,216 @@
+<?xml version="1.0"?>
+<!--
+/**
+ *
+ * Milople Technologies Pvt. Ltd.
+ *
+ * Do not edit or add to this file if you wish to upgrade the module to newer
+ * versions in the future. If you wish to customize the module for your
+ * needs please contact us to https://www.milople.com/contact-us.html.
+ *
+ * @category    Ecommerce
+ * @package     Milople_ProductTabs
+ * @author      Milople Technologies
+ * @link        https://www.milople.com/magento-2-product-tabs.html
+ * @copyright   Copyright (c) Milople Technologies Pvt. Ltd.
+ *
+ */
+-->
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Milople\ProductTabs\Api\Data\TabInterface" type="Milople\ProductTabs\Model\Tab"/>
+    <preference for="Milople\ProductTabs\Api\TabRepositoryInterface" type="Milople\ProductTabs\Model\TabRepository"/>
+    <preference for="Milople\ProductTabs\Api\Data\TabSearchResultsInterface" type="Magento\Framework\Api\SearchResults"/>
+
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="producttabs_tab_listing_data_source" xsi:type="string">Milople\ProductTabs\Model\ResourceModel\Tab\Grid\Collection</item>
+                <item name="producttabs_template_listing_data_source" xsi:type="string">Milople\ProductTabs\Model\ResourceModel\Template\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Milople\ProductTabs\Model\ResourceModel\Tab\Grid\Collection">
+        <arguments>
+            <argument name="milople_entityFactory" xsi:type="object">Magento\Framework\Data\Collection\EntityFactoryInterface</argument>
+            <argument name="milople_logger" xsi:type="object">Psr\Log\LoggerInterface</argument>
+            <argument name="milople_fetchStrategy" xsi:type="object">Magento\Framework\Data\Collection\Db\FetchStrategyInterface</argument>
+            <argument name="milople_eventManager" xsi:type="object">Magento\Framework\Event\ManagerInterface</argument>
+            <argument name="milople_mainTable" xsi:type="string">milople_product_tabs</argument>
+            <argument name="milople_resourceModel" xsi:type="string">Milople\ProductTabs\Model\ResourceModel\Tab</argument>
+            <argument name="milople_identifierName" xsi:type="string">tab_id</argument>
+        </arguments>
+    </type>
+
+    <type name="Milople\ProductTabs\Model\ResourceModel\Template\Grid\Collection">
+        <arguments>
+            <argument name="milople_entityFactory" xsi:type="object">Magento\Framework\Data\Collection\EntityFactoryInterface</argument>
+            <argument name="milople_logger" xsi:type="object">Psr\Log\LoggerInterface</argument>
+            <argument name="milople_fetchStrategy" xsi:type="object">Magento\Framework\Data\Collection\Db\FetchStrategyInterface</argument>
+            <argument name="milople_eventManager" xsi:type="object">Magento\Framework\Event\ManagerInterface</argument>
+            <argument name="milople_mainTable" xsi:type="string">milople_producttabs_template</argument>
+            <argument name="milople_resourceModel" xsi:type="string">Milople\ProductTabs\Model\ResourceModel\Template</argument>
+            <argument name="milople_identifierName" xsi:type="string">template_id</argument>
+        </arguments>
+    </type>
+
+    <type name="Milople\ProductTabs\Ui\DataProvider\Product\Tab\Form">
+        <arguments>
+            <argument name="name" xsi:type="string">producttabs_tab_form_data_source</argument>
+            <argument name="primaryFieldName" xsi:type="string">tab_id</argument>
+            <argument name="requestFieldName" xsi:type="string">tab_id</argument>
+            <argument name="milople_collectionFactory" xsi:type="object">Milople\ProductTabs\Model\ResourceModel\Tab\CollectionFactory</argument>
+            <argument name="milople_request" xsi:type="object">Magento\Framework\App\RequestInterface</argument>
+            <argument name="milople_session" xsi:type="object">Magento\Backend\Model\Session</argument>
+        </arguments>
+    </type>
+
+    <type name="Milople\ProductTabs\Ui\DataProvider\Product\Template\Form">
+        <arguments>
+            <argument name="name" xsi:type="string">producttabs_template_form_data_source</argument>
+            <argument name="primaryFieldName" xsi:type="string">template_id</argument>
+            <argument name="requestFieldName" xsi:type="string">template_id</argument>
+            <argument name="milople_collectionFactory" xsi:type="object">Milople\ProductTabs\Model\ResourceModel\Template\CollectionFactory</argument>
+        </arguments>
+    </type>
+
+    <type name="Milople\ProductTabs\Ui\Component\Listing\Column\TabActions">
+        <arguments>
+            <argument name="milople_context" xsi:type="object">Magento\Framework\View\Element\UiComponent\ContextInterface</argument>
+            <argument name="milople_uiComponentFactory" xsi:type="object">Magento\Framework\View\Element\UiComponentFactory</argument>
+            <argument name="milople_urlBuilder" xsi:type="object">Magento\Framework\UrlInterface</argument>
+        </arguments>
+    </type>
+
+    <type name="Milople\ProductTabs\Ui\Component\Listing\Column\TemplateActions">
+        <arguments>
+            <argument name="milople_context" xsi:type="object">Magento\Framework\View\Element\UiComponent\ContextInterface</argument>
+            <argument name="milople_uiComponentFactory" xsi:type="object">Magento\Framework\View\Element\UiComponentFactory</argument>
+            <argument name="milople_urlBuilder" xsi:type="object">Magento\Framework\UrlInterface</argument>
+        </arguments>
+    </type>
+
+    <type name="Milople\ProductTabs\Ui\DataProvider\Product\Tab\Listing">
+        <arguments>
+            <argument name="name" xsi:type="string">producttabs_tab_listing_data_source</argument>
+            <argument name="primaryFieldName" xsi:type="string">tab_id</argument>
+            <argument name="requestFieldName" xsi:type="string">tab_id</argument>
+            <argument name="milople_collectionFactory" xsi:type="object">Milople\ProductTabs\Model\ResourceModel\Tab\CollectionFactory</argument>
+        </arguments>
+    </type>
+
+    <type name="Milople\ProductTabs\Block\Product\View\Tabs">
+        <arguments>
+            <argument name="milople_context" xsi:type="object">Magento\Framework\View\Element\Template\Context</argument>
+            <argument name="milople_collectionFactory" xsi:type="object">Milople\ProductTabs\Model\ResourceModel\Tab\CollectionFactory</argument>
+            <argument name="milople_productRepository" xsi:type="object">Magento\Catalog\Api\ProductRepositoryInterface</argument>
+            <argument name="milople_registry" xsi:type="object">Magento\Framework\Registry</argument>
+            <argument name="milople_customerSession" xsi:type="object">Magento\Customer\Model\Session</argument>
+            <argument name="milople_filterProvider" xsi:type="object">Magento\Cms\Model\Template\FilterProvider</argument>
+            <argument name="milople_data" xsi:type="array"/>
+        </arguments>
+    </type>
+
+    <type name="Milople\ProductTabs\Block\Product\ProductList\Crosssell">
+        <arguments>
+            <argument name="milople_context" xsi:type="object">Magento\Catalog\Block\Product\Context</argument>
+            <argument name="milople_linkFactory" xsi:type="object">Magento\Catalog\Model\Product\LinkFactory</argument>
+            <argument name="milople_catalogProductVisibility" xsi:type="object">Magento\Catalog\Model\Product\Visibility</argument>
+            <argument name="milople_data" xsi:type="array"/>
+        </arguments>
+    </type>
+
+    <type name="Milople\ProductTabs\Block\Adminhtml\Tab\Edit\Tab\Conditions">
+        <arguments>
+            <argument name="milople_context" xsi:type="object">Magento\Backend\Block\Template\Context</argument>
+            <argument name="milople_registry" xsi:type="object">Magento\Framework\Registry</argument>
+            <argument name="milople_formFactory" xsi:type="object">Magento\Framework\Data\FormFactory</argument>
+            <argument name="milople_conditions" xsi:type="object">Magento\Rule\Block\Conditions</argument>
+            <argument name="milople_rendererFieldset" xsi:type="object">Magento\Backend\Block\Widget\Form\Renderer\Fieldset</argument>
+            <argument name="milople_tabFactory" xsi:type="object">Milople\ProductTabs\Model\TabFactory</argument>
+            <argument name="milople_data" xsi:type="array"/>
+        </arguments>
+    </type>
+
+    <type name="Milople\ProductTabs\Controller\Adminhtml\Template\Save">
+        <arguments>
+            <argument name="milople_context" xsi:type="object">Magento\Backend\App\Action\Context</argument>
+            <argument name="milople_templateFactory" xsi:type="object">Milople\ProductTabs\Model\TemplateFactory</argument>
+            <argument name="milople_logger" xsi:type="object">Psr\Log\LoggerInterface</argument>
+        </arguments>
+    </type>
+
+    <type name="Milople\ProductTabs\Controller\Adminhtml\Template\Edit">
+        <arguments>
+            <argument name="milople_context" xsi:type="object">Magento\Backend\App\Action\Context</argument>
+            <argument name="milople_resultPageFactory" xsi:type="object">Magento\Framework\View\Result\PageFactory</argument>
+            <argument name="milople_templateFactory" xsi:type="object">Milople\ProductTabs\Model\TemplateFactory</argument>
+        </arguments>
+    </type>
+
+    <type name="Milople\ProductTabs\Controller\Adminhtml\Template\Index">
+        <arguments>
+            <argument name="milople_context" xsi:type="object">Magento\Backend\App\Action\Context</argument>
+            <argument name="milople_resultPageFactory" xsi:type="object">Magento\Framework\View\Result\PageFactory</argument>
+        </arguments>
+    </type>
+    <type name="Milople\ProductTabs\Controller\Adminhtml\Tab\Index">
+        <arguments>
+            <argument name="milople_context" xsi:type="object">Magento\Backend\App\Action\Context</argument>
+            <argument name="milople_resultPageFactory" xsi:type="object">Magento\Framework\View\Result\PageFactory</argument>
+        </arguments>
+    </type>
+
+    <type name="Milople\ProductTabs\Controller\Adminhtml\Tab\Edit">
+        <arguments>
+            <argument name="milople_context" xsi:type="object">Magento\Backend\App\Action\Context</argument>
+            <argument name="milople_resultPageFactory" xsi:type="object">Magento\Framework\View\Result\PageFactory</argument>
+        </arguments>
+    </type>
+
+    <type name="Milople\ProductTabs\Controller\Adminhtml\Tab\Save">
+        <arguments>
+            <argument name="milople_context" xsi:type="object">Magento\Backend\App\Action\Context</argument>
+            <argument name="milople_tabRepository" xsi:type="object">Milople\ProductTabs\Model\TabRepository</argument>
+            <argument name="milople_tabFactory" xsi:type="object">Milople\ProductTabs\Model\TabFactory</argument>
+            <argument name="milople_logger" xsi:type="object">Psr\Log\LoggerInterface</argument>
+        </arguments>
+    </type>
+
+    <type name="Milople\ProductTabs\Model\Config\Backend\Lookup">
+        <arguments>
+            <argument name="context" xsi:type="object">Magento\Framework\Model\Context</argument>
+            <argument name="registry" xsi:type="object">Magento\Framework\Registry</argument>
+            <argument name="config" xsi:type="object">Magento\Framework\App\Config\ScopeConfigInterface</argument>
+            <argument name="cacheTypeList" xsi:type="object">Magento\Framework\App\Cache\TypeListInterface</argument>
+            <argument name="milople_helper" xsi:type="object">Milople\ProductTabs\Helper\Data</argument>
+        </arguments>
+    </type>
+
+    <type name="Milople\ProductTabs\Block\Adminhtml\System\Config\Editor">
+        <arguments>
+            <argument name="context" xsi:type="object">Magento\Backend\Block\Template\Context</argument>
+            <argument name="data" xsi:type="array"/>
+            <argument name="milople_wysiwygConfig" xsi:type="object">Magento\Cms\Model\Wysiwyg\Config</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Cms\Model\Wysiwyg\Images\Storage">
+        <arguments>
+            <argument name="extensions" xsi:type="array">
+                <item name="allowed" xsi:type="array">
+                    <item name="mp4" xsi:type="string">video/mp4</item>
+                    <item name="webm" xsi:type="string">video/webm</item>
+                </item>
+                <item name="image_allowed" xsi:type="array">
+                    <item name="mp4" xsi:type="string">video/mp4</item>
+                    <item name="webm" xsi:type="string">video/webm</item>
+                </item>
+                <item name="media_allowed" xsi:type="array">
+                    <item name="mp4" xsi:type="string">video/mp4</item>
+                    <item name="webm" xsi:type="string">video/webm</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+</config>

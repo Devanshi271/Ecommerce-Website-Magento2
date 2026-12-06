@@ -1,0 +1,118 @@
+<?php
+$collection = $block->getRegistrationData();
+?>
+<div class="registration-list-container">
+    <div class="header-section">
+        <h1>Registered Users</h1>
+        <a href="<?= $block->getUrl('registration/account/create') ?>" class="action primary">Add New Registration</a>
+    </div>
+
+    <?php if ($collection->getSize()): ?>
+        <div class="table-wrapper">
+            <table class="data table">
+                <thead>
+                    <tr>
+                        <th scope="col" class="col image">Profile</th>
+                        <th scope="col" class="col name">Name</th>
+                        <th scope="col" class="col email">Email</th>
+                        <th scope="col" class="col contact">Contact</th>
+                        <th scope="col" class="col location">Location</th>
+                        <th scope="col" class="col hobbies">Hobbies</th>
+                        <th scope="col" class="col date">Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($collection as $item): ?>
+                        <tr>
+                            <td data-th="Profile" class="col image">
+                                <?php if ($item->getProfileImage()): ?>
+                                    <img src="<?= $block->getImageUrl($item->getProfileImage()) ?>" alt="<?= $item->getFullname() ?>" width="50" height="50" style="border-radius: 50%; object-fit: cover;">
+                                <?php else: ?>
+                                    <div class="no-image">N/A</div>
+                                <?php endif; ?>
+                            </td>
+                            <td data-th="Name" class="col name"><?= $block->escapeHtml($item->getFullname()) ?> (<?= ucfirst($item->getGender()) ?>)</td>
+                            <td data-th="Email" class="col email"><?= $block->escapeHtml($item->getEmail()) ?></td>
+                            <td data-th="Contact" class="col contact"><?= $block->escapeHtml($item->getContact()) ?></td>
+                            <td data-th="Location" class="col location">
+                                <?= $block->escapeHtml($item->getCity()) ?>, <?= $block->escapeHtml($item->getCountry()) ?>
+                                <br>
+                                <small><?= $block->escapeHtml($item->getAddress()) ?></small>
+                            </td>
+                            <td data-th="Hobbies" class="col hobbies"><?= $block->escapeHtml($item->getHobbies()) ?></td>
+                            <td data-th="Date" class="col date"><?= $block->formatDate($item->getCreatedAt()) ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    <?php else: ?>
+        <div class="message info empty"><span>No registrations found.</span></div>
+    <?php endif; ?>
+</div>
+
+<style>
+    .registration-list-container {
+        padding: 20px;
+        background: #f9f9f9;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+    .header-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+    .header-section h1 {
+        margin: 0;
+        color: #333;
+        font-weight: 600;
+    }
+    .table-wrapper {
+        overflow-x: auto;
+    }
+    .data.table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 10px;
+    }
+    .data.table th {
+        background: #eee;
+        padding: 12px;
+        text-align: left;
+        font-weight: 700;
+        color: #555;
+    }
+    .data.table td {
+        background: #fff;
+        padding: 15px;
+        vertical-align: middle;
+        border-top: 1px solid #f0f0f0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    .data.table tr td:first-child {
+        border-left: 1px solid #f0f0f0;
+        border-top-left-radius: 8px;
+        border-bottom-left-radius: 8px;
+    }
+    .data.table tr td:last-child {
+        border-right: 1px solid #f0f0f0;
+        border-top-right-radius: 8px;
+        border-bottom-right-radius: 8px;
+    }
+    .data.table tr:hover td {
+        background: #f0f7ff;
+    }
+    .no-image {
+        width: 50px;
+        height: 50px;
+        background: #ddd;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        color: #777;
+    }
+</style>

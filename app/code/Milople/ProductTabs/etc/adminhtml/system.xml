@@ -1,0 +1,153 @@
+<?xml version="1.0"?>
+<!--
+/**
+ *
+ * Milople Technologies Pvt. Ltd.
+ *
+ * Do not edit or add to this file if you wish to upgrade the module to newer
+ * versions in the future. If you wish to customize the module for your
+ * needs please contact us to https://www.milople.com/contact-us.html.
+ *
+ * @category    Ecommerce
+ * @package     Milople_ProductTabs
+ * @author      Milople Technologies
+ * @link        https://www.milople.com/magento-2-product-tabs.html
+ * @copyright   Copyright (c) Milople Technologies Pvt. Ltd.
+ *
+ */
+-->
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system.xsd">
+    <system>
+        <section id="producttabs" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Product Tabs</label>
+            <tab>me_extensions</tab>
+            <resource>Milople_ProductTabs::config</resource>
+            <group id="license_status_group" translate="label" type="text" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>License And Status</label>
+                <field id="enable" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Status</label>
+                    <source_model>Milople\ProductTabs\Model\Config\Source\Status</source_model>
+                </field>
+                <field id="serial_key" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Serial Key</label>
+                    <backend_model>Milople\ProductTabs\Model\Config\Backend\Lookup</backend_model>
+                    <validate>required-entry</validate>
+                </field>
+            </group>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General Configuration</label>
+                <field id="layout" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Tabs Layout</label>
+                    <source_model>Milople\ProductTabs\Model\Config\Source\Layout</source_model>
+                </field>
+            </group>
+
+            <group id="default_tabs" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Default Tabs Configuration</label>
+                <field id="enable" translate="label" type="select" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Customization for Default Tabs</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>If enabled, you can hide, rename, reorder, or customize the content of core Magento tabs.</comment>
+                </field>
+
+                <field id="description_hide" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Hide Details Tab</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enable">1</field>
+                    </depends>
+                </field>
+                <field id="additional_hide" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Hide More Information Tab</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enable">1</field>
+                    </depends>
+                </field>
+                <field id="reviews_hide" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Hide Reviews Tab</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enable">1</field>
+                    </depends>
+                </field>
+            </group>
+
+            <group id="default_tabs_rename" translate="label" type="text" sortOrder="25" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Default Tabs Rename</label>
+                <field id="description_title" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Rename Details Tab</label>
+                    <comment>Enter custom title for Details tab. Leave empty for default.</comment>
+                    <depends>
+                        <field id="producttabs/default_tabs/enable">1</field>
+                    </depends>
+                </field>
+                <field id="additional_title" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Rename More Information Tab</label>
+                    <comment>Enter custom title for More Information tab. Leave empty for default.</comment>
+                    <depends>
+                        <field id="producttabs/default_tabs/enable">1</field>
+                    </depends>
+                </field>
+                <field id="reviews_title" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Rename Reviews Tab</label>
+                    <comment>Enter custom title for Reviews tab. Leave empty for default.</comment>
+                    <depends>
+                        <field id="producttabs/default_tabs/enable">1</field>
+                    </depends>
+                </field>
+            </group>
+
+            <group id="default_tabs_content" translate="label" type="text" sortOrder="26" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Default Tabs Content Customization</label>
+                <field id="description_content" translate="label" type="editor" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Customize Details Tab Content</label>
+                    <frontend_model>Milople\ProductTabs\Block\Adminhtml\System\Config\Editor</frontend_model>
+                    <comment>Override default product description with custom HTML/text.</comment>
+                    <depends>
+                        <field id="producttabs/default_tabs/enable">1</field>
+                    </depends>
+                </field>
+                <field id="additional_content" translate="label" type="editor" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Customize More Information Tab Content</label>
+                    <frontend_model>Milople\ProductTabs\Block\Adminhtml\System\Config\Editor</frontend_model>
+                    <comment>Override default additional information with custom HTML/text.</comment>
+                    <depends>
+                        <field id="producttabs/default_tabs/enable">1</field>
+                    </depends>
+                </field>
+                <field id="reviews_content" translate="label" type="editor" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Customize Reviews Tab Content</label>
+                    <frontend_model>Milople\ProductTabs\Block\Adminhtml\System\Config\Editor</frontend_model>
+                    <comment>Override reviews section with custom HTML/text.</comment>
+                    <depends>
+                        <field id="producttabs/default_tabs/enable">1</field>
+                    </depends>
+                </field>
+            </group>
+
+            <group id="default_tabs_sort" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Default Tabs Sort</label>
+                <field id="description_sort" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Details Tab Sort</label>
+                    <depends>
+                        <field id="producttabs/default_tabs/enable">1</field>
+                    </depends>
+                </field>
+                <field id="additional_sort" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>More Information Tab Sort</label>
+                    <depends>
+                        <field id="producttabs/default_tabs/enable">1</field>
+                    </depends>
+                </field>
+                <field id="reviews_sort" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Reviews Tab Sort</label>
+                    <depends>
+                        <field id="producttabs/default_tabs/enable">1</field>
+                    </depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

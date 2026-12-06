@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <!-- Add to HiddenTechies Sidebar -->
+        <add id="Vendor_NewsletterCheckout::config" title="Newsletter Checkout" module="Vendor_NewsletterCheckout" parent="Hidden_Apparel::apparel" action="adminhtml/system_config/edit/section/newslettercheckout" resource="Vendor_NewsletterCheckout::config" sortOrder="100"/>
+        
+        <!-- Add to standard Marketing > Communications menu -->
+        <add id="Vendor_NewsletterCheckout::config_marketing" title="Newsletter Checkout Settings" module="Vendor_NewsletterCheckout" parent="Magento_Backend::marketing_communications" action="adminhtml/system_config/edit/section/newslettercheckout" resource="Vendor_NewsletterCheckout::config" sortOrder="100"/>
+    </menu>
+</config>

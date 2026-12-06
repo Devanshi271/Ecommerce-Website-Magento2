@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!--
+/**
+ *
+ * Milople Technologies Pvt. Ltd.
+ *
+ * Do not edit or add to this file if you wish to upgrade the module to newer
+ * versions in the future. If you wish to customize the module for your
+ * needs please contact us to https://www.milople.com/contact-us.html.
+ *
+ * @category    Ecommerce
+ * @package     Milople_ProductTabs
+ * @author      Milople Technologies
+ * @link        https://www.milople.com/magento-2-product-tabs.html
+ * @copyright   Copyright (c) Milople Technologies Pvt. Ltd.
+ *
+ */
+-->
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <module name="Milople_ProductTabs" setup_version="1.0.0">
+        <sequence>
+            <module name="Magento_Ui"/>
+            <module name="Magento_Cms"/>
+            <module name="Milople_All"/>
+        </sequence>
+    </module>
+</config>

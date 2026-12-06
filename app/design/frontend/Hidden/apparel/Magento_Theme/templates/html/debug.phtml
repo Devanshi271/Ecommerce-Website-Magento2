@@ -1,0 +1,10 @@
+<h1>DEBUG: MAGENTO THEME IS RENDERING</h1>
+<?php
+echo $this->getLayout()->createBlock('Magento\Catalog\Block\Product\Widget\NewWidget')
+    ->setData([
+        'display_type' => 'all_products',
+        'show_pager' => '0',
+        'products_count' => '10',
+        'template' => 'product/widget/new/content/new_grid.phtml'
+    ])->toHtml();
+?>

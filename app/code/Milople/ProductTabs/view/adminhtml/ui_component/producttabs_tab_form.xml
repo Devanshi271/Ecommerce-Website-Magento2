@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ *
+ * Milople Technologies Pvt. Ltd.
+ *
+ * Do not edit or add to this file if you wish to upgrade the module to newer
+ * versions in the future. If you wish to customize the module for your
+ * needs please contact us to https://www.milople.com/contact-us.html.
+ *
+ * @category    Ecommerce
+ * @package     Milople_ProductTabs
+ * @author      Milople Technologies
+ * @link        https://www.milople.com/magento-2-product-tabs.html
+ * @copyright   Copyright (c) Milople Technologies Pvt. Ltd.
+ *
+ */
+-->
+
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">producttabs_tab_form.producttabs_tab_form_data_source</item>
+        </item>
+        <item name="label" xsi:type="string" translate="true">Tab Information</item>
+        <item name="template" xsi:type="string">templates/form/collapsible</item>
+    </argument>
+    <settings>
+        <buttons>
+            <button name="save_and_continue" class="Milople\ProductTabs\Block\Adminhtml\Tab\Edit\SaveAndContinueButton"/>
+            <button name="save" class="Milople\ProductTabs\Block\Adminhtml\Tab\Edit\SaveButton"/>
+            <button name="delete" class="Milople\ProductTabs\Block\Adminhtml\Tab\Edit\DeleteButton"/>
+            <button name="back" class="Milople\ProductTabs\Block\Adminhtml\Tab\Edit\BackButton"/>
+        </buttons>
+        <namespace>producttabs_tab_form</namespace>
+        <dataScope>data</dataScope>
+        <deps>
+            <dep>producttabs_tab_form.producttabs_tab_form_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="producttabs_tab_form_data_source">
+        <argument name="data" xsi:type="array">
+            <item name="js_config" xsi:type="array">
+                <item name="component" xsi:type="string">Magento_Ui/js/form/provider</item>
+            </item>
+        </argument>
+        <settings>
+            <submitUrl path="producttabs/tab/save"/>
+        </settings>
+        <dataProvider class="Milople\ProductTabs\Ui\DataProvider\Product\Tab\Form" name="producttabs_tab_form_data_source">
+            <settings>
+                <requestFieldName>tab_id</requestFieldName>
+                <primaryFieldName>tab_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <fieldset name="general">
+        <settings>
+            <collapsible>true</collapsible>
+            <opened>true</opened>
+            <label translate="true">General Information</label>
+        </settings>
+        <field name="tab_id" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <visible>false</visible>
+            </settings>
+        </field>
+        <field name="status" formElement="checkbox">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="default" xsi:type="number">1</item>
+                </item>
+            </argument>
+            <settings>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+                <dataType>boolean</dataType>
+                <label translate="true">Enable Tab</label>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <valueMap>
+                            <map name="false" xsi:type="number">0</map>
+                            <map name="true" xsi:type="number">1</map>
+                        </valueMap>
+                        <prefer>toggle</prefer>
+                    </settings>
+                </checkbox>
+            </formElements>
+        </field>
+        <field name="title" sortOrder="20" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Tab Title</label>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="sort_order" sortOrder="30" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Sort Order</label>
+            </settings>
+        </field>
+        <field name="tab_type" sortOrder="45" formElement="select" component="Milople_ProductTabs/js/tab-type">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Tab Type</label>
+                <notice translate="true">If Related, Upsell, or Cross-sell products are selected, pre-built templates and custom Tab Content will not be applied.</notice>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Milople\ProductTabs\Model\Source\TabType"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="select_template" sortOrder="50" formElement="select" component="Milople_ProductTabs/js/apply-template">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="targetField" xsi:type="string">content</item>
+                    <item name="templateContentUrl" xsi:type="url" path="producttabs/tab/applyTemplate"/>
+                    <item name="notice" xsi:type="string" translate="true">Selecting a template will load its default content into the Tab Content editor below.</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Apply Pre-built Template</label>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Milople\ProductTabs\Model\Source\Template"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="alias" sortOrder="60" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Core Tab Alias</label>
+                <notice translate="true">Settings for this tab will have higher priority than the global configuration for the same Core Magento Tab.</notice>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options>
+                            <option name="none" xsi:type="array">
+                                <item name="value" xsi:type="string"></item>
+                                <item name="label" xsi:type="string">-- Select Alias --</item>
+                            </option>
+                            <option name="0" xsi:type="array">
+                                <item name="value" xsi:type="string">product.info.description</item>
+                                <item name="label" xsi:type="string">Details</item>
+                            </option>
+
+                            <option name="1" xsi:type="array">
+                                <item name="value" xsi:type="string">product.attributes</item>
+                                <item name="label" xsi:type="string">More Information</item>
+                            </option>
+                            <option name="2" xsi:type="array">
+                                <item name="value" xsi:type="string">reviews.tab</item>
+                                <item name="label" xsi:type="string">Reviews</item>
+                            </option>
+                        </options>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+    </fieldset>
+    <fieldset name="content_fieldset">
+        <settings>
+            <collapsible>true</collapsible>
+            <label translate="true">Content</label>
+        </settings>
+
+        <field name="content" sortOrder="10" template="ui/form/field" formElement="wysiwyg">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="wysiwygConfigData" xsi:type="array">
+                        <item name="is_pagebuilder_enabled" xsi:type="boolean">false</item>
+                        <item name="toggle_button" xsi:type="boolean">true</item>
+                        <item name="add_variables" xsi:type="boolean">true</item>
+                        <item name="add_widgets" xsi:type="boolean">true</item>
+                        <item name="add_images" xsi:type="boolean">true</item>
+                        <item name="add_directives" xsi:type="boolean">true</item>
+                        <item name="add_video" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+            <settings>
+                <label translate="true">Tab Content</label>
+                <dataType>text</dataType>
+            </settings>
+            <formElements>
+                <wysiwyg>
+                    <settings>
+                        <wysiwyg>true</wysiwyg>
+                    </settings>
+                </wysiwyg>
+            </formElements>
+        </field>
+    </fieldset>
+    <fieldset name="display_conditions">
+        <settings>
+            <collapsible>true</collapsible>
+            <label translate="true">Display Conditions</label>
+        </settings>
+        <field name="store_ids" sortOrder="10" formElement="multiselect">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Store View</label>
+            </settings>
+            <formElements>
+                <multiselect>
+                    <settings>
+                        <options class="Magento\Store\Model\ResourceModel\Store\Collection"/>
+                    </settings>
+                </multiselect>
+            </formElements>
+        </field>
+        <field name="customer_group_ids" sortOrder="20" formElement="multiselect">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Customer Groups</label>
+            </settings>
+            <formElements>
+                <multiselect>
+                    <settings>
+                        <options class="Magento\Customer\Model\ResourceModel\Group\Collection"/>
+                    </settings>
+                </multiselect>
+            </formElements>
+        </field>
+        <field name="product_ids" sortOrder="30" formElement="textarea">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Product IDs (Comma separated)</label>
+                <notice translate="true">Leave empty to show on all products.</notice>
+            </settings>
+        </field>
+
+        <container name="conditions_apply_to" sortOrder="50">
+            <htmlContent name="html_content">
+                <block name="conditions" class="Milople\ProductTabs\Block\Adminhtml\Tab\Edit\Tab\Conditions" />
+            </htmlContent>
+        </container>
+    </fieldset>
+</form>

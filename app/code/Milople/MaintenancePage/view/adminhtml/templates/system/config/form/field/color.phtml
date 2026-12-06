@@ -1,0 +1,52 @@
+<?php
+/**
+ * Milople Technologies Pvt. Ltd.
+ *
+ * Do not edit or add to this file if you wish to upgrade the module to newer
+ * versions in the future. If you wish to customize the module for your
+ * needs please contact us to https://www.milople.com/contact-us.html.
+ *
+ * @category    Ecommerce
+ * @package     Milople_MaintenancePage
+ * @author      Milople Technologies
+ * @link        https://www.milople.com/magento-2-maintenance-page.html
+ * @copyright   Copyright (c) Milople Technologies Pvt. Ltd.
+ */
+
+/** @var \Milople\MaintenancePage\Block\Adminhtml\System\Config\Form\Field\Color $block */
+$milople_element = $block->getElement();
+$milople_id = $milople_element->getHtmlId();
+$milople_value = $milople_element->getData('value') ?: '#ffffff';
+?>
+<div style="display:flex;align-items:center;gap:10px;">
+    <input type="color"
+           id="<?= $block->escapeHtmlAttr($milople_id) ?>_swatch"
+           value="<?= $block->escapeHtmlAttr($milople_value) ?>"
+           style="width:50px;height:36px;padding:2px;border:1px solid #ccc;cursor:pointer;border-radius:3px;background:none;"
+           title="Click to pick a color">
+    <?= /* @noEscape */ $milople_element->getElementHtml() ?>
+</div>
+
+<script type="text/javascript">
+    require(["jquery"], function ($) {
+        $(document).ready(function () {
+            var $text = $("#<?= $block->escapeJs($milople_id) ?>");
+            var $swatch = $("#<?= $block->escapeJs($milople_id) ?>_swatch");
+
+            $text.css({"backgroundColor": "<?= $block->escapeJs($milople_value) ?>", "width": "130px"});
+
+            $swatch.on("input change", function () {
+                var hex = $(this).val();
+                $text.val(hex).css("backgroundColor", hex);
+            });
+
+            $text.on("input change keyup", function () {
+                var val = $(this).val();
+                $(this).css("backgroundColor", val);
+                if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
+                    $swatch.val(val);
+                }
+            });
+        });
+    });
+</script>

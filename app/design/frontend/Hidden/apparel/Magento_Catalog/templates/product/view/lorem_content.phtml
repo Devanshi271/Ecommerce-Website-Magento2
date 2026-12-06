@@ -1,0 +1,37 @@
+<?php
+/**
+ * @var $block \Magento\Catalog\Block\Product\View
+ */
+$_product = $block->getProduct();
+$_helper = $this->helper(Magento\Catalog\Helper\Output::class);
+$contentType = $block->getContentType(); // 'overview' or 'details'
+$atLabel = $block->getAtLabel();
+?>
+
+<?php if ($contentType == 'overview'): ?>
+    <div class="product attribute overview">
+        <div class="title">
+            <strong><?= $block->escapeHtml(__($atLabel)) ?></strong>
+        </div>
+        <div class="value">
+            <p>Lorem Ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            <ul>
+                <li>Duis aute irure dolor in reprehenderit in voluptate.</li>
+                <li>Velit esse cillum dolore eu fugiat nulla pariatur.</li>
+            </ul>
+        </div>
+    </div>
+<?php elseif ($contentType == 'details'): ?>
+    <div class="product attribute description">
+        <div class="value">
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            <ul>
+                <li>Duis aute irure dolor in reprehenderit in voluptate.</li>
+                <li>Velit esse cillum dolore eu fugiat nulla pariatur.</li>
+                <li>Excepteur sint occaecat cupidatat non proident.</li>
+                <li>Sunt in culpa qui officia deserunt mollit anim id est laborum.</li>
+            </ul>
+            <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
+        </div>
+    </div>
+<?php endif; ?>

@@ -1,0 +1,37 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Milople\MaintenancePage\Helper\Data $milople_maintenanceHelper */
+$milople_maintenanceHelper = $this->helper(\Milople\MaintenancePage\Helper\Data::class);
+if ($milople_maintenanceHelper->milople_isMaintenanceEnabled()) {
+    return;
+}
+?>
+<div class="style-quiz-container" id="style-quiz-trigger">
+    <a href="javascript:void(0);" class="action find-my-style">
+        <span><?= $block->escapeHtml(__('Find My Style')) ?></span>
+    </a>
+</div>
+
+<div id="style-quiz-modal" style="display:none;">
+    <div class="quiz-step-progress">
+        <div class="progress-bar" id="quiz-progress"></div>
+    </div>
+    <div class="quiz-content" id="quiz-content">
+        <!-- Content will be injected by JS -->
+        <div class="quiz-intro">
+            <h2><?= $block->escapeHtml(__('Find Your Perfect Look')) ?></h2>
+            <p><?= $block->escapeHtml(__('Answer 4 quick questions and we\'ll show you items that match your vibe.')) ?></p>
+            <button class="action primary start-quiz"><?= $block->escapeHtml(__('Start Quiz')) ?></button>
+        </div>
+    </div>
+</div>
+
+<script type="text/x-magento-init">
+{
+    "*": {
+        "Magento_Theme/js/style-quiz": {
+            "ajaxUrl": "<?= $block->getUrl('catalogsearch/result/') ?>"
+        }
+    }
+}
+</script>

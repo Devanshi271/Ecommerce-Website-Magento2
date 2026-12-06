@@ -1,0 +1,8 @@
+<!-- ko if: isVisible() -->
+<div class="newsletter-checkout-wrapper">
+    <input type="checkbox" name="is_subscribed" id="newsletter-subscribe" data-bind="checked: isSubscribed"/>
+    <label for="newsletter-subscribe">
+        <span data-bind="text: getLabel()"></span>
+    </label>
+</div>
+<!-- /ko -->

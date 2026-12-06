@@ -1,0 +1,46 @@
+<?php
+$blogs = [
+    1 => [
+        'title' => 'Mastering the Art of Seasonal Layering',
+        'image' => 'wysiwyg/blog/blog-img-1.png',
+        'content' => 'Learn how to transition your favorite pieces across seasons with our expert guide on layering textures and colors. This season, we\'re focusing on the interplay between heavy knits and light silks, creating a balanced silhouette that is both functional and stylish. Discover the secrets to adding depth to your outfits without the bulk, and stay comfortable no matter what the weather brings.<br><br>The key to successful layering lies in the choice of fabrics. Start with a breathable base layer like an organic cotton tee or a fine silk camisole. This ensures comfort throughout the day as temperatures fluctuate. For the middle layer, consider a lightweight wool sweater or a structured blazer to add warmth and definition. Finally, top it off with a classic trench coat or an oversized wool wrap for those crisp morning commutes.<br><br>Don\'t be afraid to experiment with proportions. Pairing a long, flowing skirt with a cropped cardigan can create an interesting visual dynamic that feels modern and effortless. Accessorizing with scarves and belts can also help tie the different layers together, giving your look a polished and cohesive finish.'
+    ],
+    2 => [
+        'title' => 'Sustainable Fashion: The Future of Style',
+        'image' => 'wysiwyg/blog/blog-img-2.png',
+        'content' => 'Explore how eco-friendly fabrics and ethical manufacturing are shaping the next generation of high-end apparel. From recycled polyester to organic linens, the materials we choose have a profound impact on the environment. We\'re committed to bringing you pieces that not only look good but also do good. Join us as we dive deep into the sustainable practices that are revolutionizing the fashion industry.<br><br>Sustainability in fashion goes beyond just the materials used; it encompasses the entire lifecycle of a garment. Circular fashion is a concept that promotes the reuse and recycling of clothing to minimize waste. By choosing high-quality pieces that are designed to last, you contribute to a "slow fashion" movement that values craftsmanship over convenience. We also look at the importance of fair wages and safe working conditions for the artisans who create our collections.<br><br>As a consumer, being informed is your greatest tool. Learn how to spot "greenwashing" by looking for transparent reporting and third-party certifications. Investing in a sustainable wardrobe may require a higher initial cost, but the long-term benefits for both your wardrobe and the planet are immeasurable. Let\'s work together to create a more ethical and beautiful future for fashion.'
+    ],
+    3 => [
+        'title' => 'The Must-Have Accessories for Spring 2026',
+        'image' => 'wysiwyg/blog/blog-img-3.png',
+        'content' => 'From bold statement jewelry to minimalist handbags, discover the key accessories that will elevate any outfit this coming spring season. Accessories are the exclamation point of a woman\'s outfit, and this year, they are shouting. We\'re seeing a resurgence of vintage-inspired pieces paired with modern, sleek lines. Whether you\'re dressing up for a gala or keeping it casual for a weekend brunch, these are the pieces you can\'t live without.<br><br>This spring, gold is making a major comeback in the form of chunky chain necklaces and architectural earrings. These pieces work beautifully against a neutral palette, adding a touch of luxury and warmth. On the other hand, minimalist silver pieces remain a favorite for those who prefer a cooler, more contemporary aesthetic. For footwear, we\'re seeing a move towards comfortable yet stylish loafers and chunky boots that can be paired with everything from tailored trousers to feminine dresses.<br><br>Handbags are also evolving, with a focus on geometric shapes and vibrant, unexpected colors. A small, bright bag can serve as the perfect pop of color for an all-black ensemble. Finally, don\'t overlook the power of a well-chosen belt to redefine your silhouette. Cinching an oversized blazer or a loose midi dress can instantly elevate your look and highlight your natural shape.'
+    ],
+    4 => [
+        'title' => 'Behind the Seams: A Look into Our Design Studio',
+        'image' => 'wysiwyg/blog/blog-img-4.png',
+        'content' => 'Join us for an exclusive journey through our design process, from the initial sketches to the final handcrafted garments that define Hidden Apparel. Every piece in our collection tells a story of craftsmanship and dedication. In this post, we take you behind the curtain to meet the designers and artisans who breathe life into our visions. See the passion and precision that goes into every stitch.<br><br>The process begins at our mood boards, where we gather inspiration from architecture, nature, and urban landscapes. This phase is about exploring textures and color palettes that evoke a specific emotion or theme. From there, our lead designers create detailed sketches that serve as the blueprint for each garment. We then embark on sourcing trips to find the finest fabrics, often working with small mills in Italy and France that share our commitment to quality.<br><br>The prototyping phase is where the magic really happens. We create multiple "toiles" to perfect the fit and movement of a piece before the final fabric is cut. This rigorous testing ensures that every garment not only looks stunning but also feels incredible to wear. Feedback from our fitting sessions is invaluable, often leading to subtle adjustments that make a significant difference in the final product. It\'s a labor of love that we are proud to share with you.'
+    ],
+    5 => [
+        'title' => 'Defining Your Personal Style: A Modern Guide',
+        'image' => 'wysiwyg/blog/blog-img-5.png',
+        'content' => 'Finding your unique vibe can be challenging. We\'ve compiled our top tips for curating a wardrobe that truly reflects your personality and lifestyle. Personal style is about more than just clothes; it\'s about confidence and authenticity. Learn how to identify the colors, cuts, and styles that make you feel your best, and build a cohesive wardrobe that simplifies your life and expresses who you are.<br><br>A great starting point is the "capsule wardrobe" concept, which focuses on a small number of versatile pieces that can be mixed and matched to create numerous outfits. This approach encourages you to invest in quality over quantity and helps you refine your aesthetic. To find your signature look, try the "three-word method"—choose three adjectives that describe how you want to feel in your clothes (e.g., edgy, sophisticated, comfortable) and use them as a filter for future purchases.<br><br>Understanding your body shape and color palette can also significantly enhance your style. Experiment with different silhouettes to find what highlights your favorite features, and discover which colors make your skin and eyes pop. Ultimately, the most important element of personal style is comfort. When you feel good in what you\'re wearing, your confidence shines through. Use our guide as a roadmap to discover a style that is uniquely and unapologetically yours.'
+    ],
+];
+
+$id = $this->getRequest()->getParam('id');
+$blog = isset($blogs[$id]) ? $blogs[$id] : $blogs[1];
+$mediaUrl = $this->helper('Hidden\Apparel\Helper\Data')->getMediaUrl();
+?>
+
+<div class="blog-view-container" style="max-width: 800px; margin: 0 auto; padding: 20px;">
+    <h1 style="color: #333; margin-bottom: 20px;"><?= $block->escapeHtml($blog['title']) ?></h1>
+    <div class="blog-image" style="margin-bottom: 30px;">
+        <img src="<?= $mediaUrl . $blog['image'] ?>" alt="<?= $block->escapeHtml($blog['title']) ?>" style="width: 100%; height: auto; border-radius: 8px;">
+    </div>
+    <div class="blog-details" style="line-height: 1.8; color: #666; font-size: 16px;">
+        <p><?= /* @noEscape */ $blog['content'] ?></p>
+    </div>
+    <div class="back-link" style="margin-top: 40px;">
+        <a href="<?= $block->getUrl('') ?>" style="color: #ff4081; text-decoration: none; font-weight: bold;">&larr; Back to Recent Posts</a>
+    </div>
+</div>

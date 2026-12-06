@@ -1,0 +1,281 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * 
+ * Milople Technologies Pvt. Ltd.
+ *
+ * Do not edit or add to this file if you wish to upgrade the module to newer 
+ * versions in the future. If you wish to customize the module for your 
+ * needs please contact us to https://www.milople.com/contact-us.html.
+ *
+ * @category    Ecommerce
+ * @package     Milople_MaintenancePage
+ * @author      Milople Technologies
+ * @link        https://www.milople.com/magento-2-maintenance-page.html
+ * @copyright   Copyright (c) Milople Technologies Pvt. Ltd.
+ * 
+ */ 
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="me_extensions" translate="label" sortOrder="51">
+            <label>Milople Extension</label>
+        </tab>
+        <section id="maintenance_page" translate="label" type="text" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Maintenance Page Control Panel</label>
+            <tab>me_extensions</tab>
+            <resource>Milople_MaintenancePage::config</resource>
+            <group id="license_status_group" translate="label" type="text" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>License And Status</label>
+                <field id="serial_key" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Serial Key</label>
+                    <backend_model>Milople\MaintenancePage\Model\Config\Backend\Lookup</backend_model>
+                    <validate>required-entry</validate>
+                </field>
+                <field id="enabled" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Status</label>
+                    <source_model>Magento\Config\Model\Config\Source\Enabledisable</source_model>
+                </field>
+            </group>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Operational Logic</label>
+                <field id="end_date" translate="label" type="date" sortOrder="20" showInDefault="1">
+                    <label>Estimated Live Date/Time</label>
+                    <frontend_model>Milople\MaintenancePage\Block\Adminhtml\System\Config\Form\Field\Date</frontend_model>
+                </field>
+                <field id="whitelist_ips" translate="label comment" type="textarea" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Whitelisted IPs (Bypass Maintenance)</label>
+                    <comment><![CDATA[IPs that can see the live website during maintenance. Separate multiple IPs with a comma or a new line. Supports exact IPs (e.g. <b>1.2.3.4</b>), wildcards (e.g. <b>1.2.3.*</b>), and IP ranges (e.g. <b>1.2.3.0-1.2.3.255</b>).]]></comment>
+                </field>
+                <field id="allowed_urls" translate="label comment" type="textarea" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Allowed URLs</label>
+                    <comment><![CDATA[Accepted URLs must be separated by "," and no space allowed. Example: contact,customer/account/login,home Use /#/ in the end to allow all the sub URLs. Example: customer/#/ will allow both customer/account/create and customer/account/login]]></comment>
+                </field>
+                <field id="redirect_to" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Redirect to Page</label>
+                    <source_model>Milople\MaintenancePage\Model\Config\Source\RedirectType</source_model>
+                </field>
+                <field id="maintenance_type" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Maintenance Type</label>
+                    <source_model>Milople\MaintenancePage\Model\Config\Source\MaintenanceType</source_model>
+                </field>
+                <field id="progress_steps" translate="label" type="textarea" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Progress Steps</label>
+                    <comment>Format: Step Name|1 (completed) or 0 (pending). One per line.</comment>
+                </field>
+            </group>
+            <group id="page_layout" translate="label" type="text" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Page Layout</label>
+                <field id="select_layout" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Select Layout</label>
+                    <source_model>Milople\MaintenancePage\Model\Config\Source\Layout</source_model>
+                </field>
+            </group>
+            <group id="design" translate="label" type="text" sortOrder="20" showInDefault="1">
+                <label>Page Design Settings</label>
+                <field id="page_template" translate="label" type="select" sortOrder="1" showInDefault="1">
+                    <label>Select Page Template</label>
+                    <source_model>Milople\MaintenancePage\Model\Config\Source\PageTemplate</source_model>
+                </field>
+                <field id="template" translate="label" type="select" sortOrder="5" showInDefault="1">
+                    <label>Page Theme/Skins</label> 
+                    <source_model>Milople\MaintenancePage\Model\Config\Source\Template</source_model>
+                    <depends>
+                        <field id="page_template">custom</field>
+                    </depends>
+                </field>
+                <field id="logo" translate="label" type="image" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Maintenance Logo</label>
+                    <backend_model>Milople\MaintenancePage\Model\Config\Backend\ImageUpload</backend_model>
+                    <upload_dir scope_info="1">maintenance/logo</upload_dir>
+                    <base_url type="media" scope_info="1">maintenance/logo</base_url>
+                    <comment><![CDATA[Allowed file types: <b>jpg, jpeg, gif, png</b>]]></comment>
+                </field>
+                <field id="title" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Maintenance Title</label>
+                    <depends>
+                        <field id="page_template">custom</field>
+                    </depends>
+                </field>
+                <field id="message" translate="label" type="editor" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Custom Message</label>
+                    <frontend_model>Milople\MaintenancePage\Block\Adminhtml\System\Config\Form\Field\Editor</frontend_model>
+                    <depends>
+                        <field id="page_template">custom</field>
+                    </depends>
+                </field>
+                <field id="bg_color" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Background Color (Hex)</label>
+                    <comment>Example: #2c3e50</comment>
+                    <frontend_model>Milople\MaintenancePage\Block\Adminhtml\System\Config\Form\Field\Color</frontend_model>
+                    <depends>
+                        <field id="page_template">custom</field>
+                    </depends>
+                </field>
+                <field id="font_color" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Font Color (Hex)</label>
+                    <comment>Example: #ffffff</comment>
+                    <frontend_model>Milople\MaintenancePage\Block\Adminhtml\System\Config\Form\Field\Color</frontend_model>
+                    <depends>
+                        <field id="page_template">custom</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="background" translate="label" type="text" sortOrder="25" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Background Settings</label>
+                <field id="show_background_as" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Background As</label>
+                    <source_model>Milople\MaintenancePage\Model\Config\Source\BackgroundType</source_model>
+                </field>
+                <field id="upload_image" translate="label" type="image" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Upload Image</label>
+                    <backend_model>Milople\MaintenancePage\Model\Config\Backend\ImageUpload</backend_model>
+                    <upload_dir scope_info="1">maintenance/background</upload_dir>
+                    <base_url type="media" scope_info="1">maintenance/background</base_url>
+                    <comment><![CDATA[Allowed file types: <b>jpg, jpeg, gif, png</b>]]></comment>
+                    <depends>
+                        <field id="show_background_as">image</field>
+                    </depends>
+                </field>
+                <field id="upload_video" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Background Video URL (YouTube / External)</label>
+                    <comment><![CDATA[Paste a <b>YouTube</b> or external video URL. If an MP4 file is uploaded below, it will take priority over this field.]]></comment>
+                    <depends>
+                        <field id="show_background_as">video</field>
+                    </depends>
+                </field>
+                <field id="upload_video_file" translate="label" type="image" sortOrder="35" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Upload MP4 Video File</label>
+                    <backend_model>Milople\MaintenancePage\Model\Config\Backend\VideoUpload</backend_model>
+                    <upload_dir scope_info="1">maintenance/video</upload_dir>
+                    <base_url type="media" scope_info="1">maintenance/video</base_url>
+                    <comment><![CDATA[Allowed file types: <b>mp4, webm, ogg, mov</b>. Uploaded file takes priority over the URL above.]]></comment>
+                    <depends>
+                        <field id="show_background_as">video</field>
+                    </depends>
+                </field>
+                <field id="show_background_overlay" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Background Overlay</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+            <group id="countdown" translate="label" type="text" sortOrder="27" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Countdown Timer Settings</label>
+                <field id="show_timer" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Countdown Timer</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="title" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Title</label>
+                    <depends>
+                        <field id="show_timer">1</field>
+                    </depends>
+                </field>
+                <field id="title_color" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Title Color</label>
+                    <frontend_model>Milople\MaintenancePage\Block\Adminhtml\System\Config\Form\Field\Color</frontend_model>
+                    <depends>
+                        <field id="show_timer">1</field>
+                    </depends>
+                </field>
+
+
+            </group>
+            <group id="newsletter" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Newsletter Settings</label>
+                <field id="show_newsletter" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Newsletter Subscription Box</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="newsletter_title" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Title</label>
+                    <depends>
+                        <field id="show_newsletter">1</field>
+                    </depends>
+                </field>
+                <field id="newsletter_title_color" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Title Color</label>
+                    <frontend_model>Milople\MaintenancePage\Block\Adminhtml\System\Config\Form\Field\Color</frontend_model>
+                    <depends>
+                        <field id="show_newsletter">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="social" translate="label" type="text" sortOrder="35" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Social Media Settings</label>
+                <field id="show_social" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Social Connections</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="social_title" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Title</label>
+                    <depends>
+                        <field id="show_social">1</field>
+                    </depends>
+                </field>
+                <field id="social_title_color" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Title Color</label>
+                    <frontend_model>Milople\MaintenancePage\Block\Adminhtml\System\Config\Form\Field\Color</frontend_model>
+                    <depends>
+                        <field id="show_social">1</field>
+                    </depends>
+                </field>
+                <field id="facebook" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Facebook URL</label>
+                    <depends>
+                        <field id="show_social">1</field>
+                    </depends>
+                </field>
+                <field id="twitter" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Twitter URL</label>
+                    <depends>
+                        <field id="show_social">1</field>
+                    </depends>
+                </field>
+                <field id="linkedin" translate="label" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>LinkedIn URL</label>
+                    <depends>
+                        <field id="show_social">1</field>
+                    </depends>
+                </field>
+                <field id="google" translate="label" type="text" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Google URL</label>
+                    <depends>
+                        <field id="show_social">1</field>
+                    </depends>
+                </field>
+                <field id="youtube" translate="label" type="text" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>YouTube URL</label>
+                    <depends>
+                        <field id="show_social">1</field>
+                    </depends>
+                </field>
+                <field id="instagram" translate="label" type="text" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Instagram URL</label>
+                    <depends>
+                        <field id="show_social">1</field>
+                    </depends>
+                </field>
+                <field id="pinterest" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Pinterest URL</label>
+                    <depends>
+                        <field id="show_social">1</field>
+                    </depends>
+                </field>
+                <field id="footer_text" translate="label" type="editor" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Footer Text</label>
+                    <frontend_model>Milople\MaintenancePage\Block\Adminhtml\System\Config\Form\Field\Editor</frontend_model>
+                </field>
+            </group>
+            <group id="advanced" translate="label" type="text" sortOrder="40" showInDefault="1">
+                <label>Advanced Customization</label>
+                <field id="custom_css" translate="label" type="textarea" sortOrder="10" showInDefault="1">
+                    <label>Custom CSS</label>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>
+
+
+

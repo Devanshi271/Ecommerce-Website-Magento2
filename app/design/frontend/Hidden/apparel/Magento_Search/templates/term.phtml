@@ -1,0 +1,38 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/**
+ * @var \Magento\Search\Block\Term $block
+ * @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer
+ */
+?>
+<?php
+$terms = $block->getTerms();
+if (!empty($terms)) {
+    usort($terms, function($a, $b) {
+        return $b->getPopularity() <=> $a->getPopularity();
+    });
+}
+?>
+<?php if (count($terms) > 0): ?>
+    <ul class="search-terms">
+        <?php foreach ($terms as $_term): ?>
+            <li id="term-<?= /* @noEscape */ $_term->getId() ?>" class="item">
+                <a href="<?= $block->escapeUrl($block->getSearchUrl($_term)) ?>">
+                    <?= $block->escapeHtml($_term->getQueryText()) ?>
+                </a>
+            </li>
+            <?= /* @noEscape */ $secureRenderer->renderStyleAsTag(
+                "font-size:" . ($_term->getRatio()*70+75) . "%;",
+                'li#term-' . $_term->getId()
+            ) ?>
+        <?php endforeach; ?>
+    </ul>
+<?php else: ?>
+    <div class="message notice">
+        <div><?= $block->escapeHtml(__('There are no search terms available.')) ?></div>
+    </div>
+<?php endif; ?>

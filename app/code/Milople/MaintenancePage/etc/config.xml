@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<!-- 
+/**
+ *
+ * Milople Technologies Pvt. Ltd.
+ *
+ * Do not edit or add to this file if you wish to upgrade the module to newer
+ * versions in the future. If you wish to customize the module for your
+ * needs please contact us to https://www.milople.com/contact-us.html.
+ *
+ * @category    Ecommerce
+ * @package     Milople_MaintenancePage
+ * @author      Milople Technologies
+ * @link        https://www.milople.com/magento-2-maintenance-page.html
+ * @copyright   Copyright (c) Milople Technologies Pvt. Ltd.
+ *
+ */ 
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <maintenance_page>
+            <general>
+                <enabled>0</enabled>
+            </general>
+            <design>
+                <template>minimal</template>
+                <title>Coming Soon</title>
+                <message><![CDATA[Our website is currently under maintenance. We will be back shortly.]]></message>
+                <bg_color>#2c3e50</bg_color>
+                <font_color>#ffffff</font_color>
+            </design>
+            <background>
+                <show_background_as>color</show_background_as>
+                <show_background_overlay>0</show_background_overlay>
+            </background>
+            <countdown>
+                <show_timer>0</show_timer>
+                <title>The maintenance will end and we will be back in</title>
+                <title_color>#0C0C0C</title_color>
+
+            </countdown>
+            <newsletter>
+                <show_newsletter>0</show_newsletter>
+                <newsletter_title>Get notified when we launch!</newsletter_title>
+                <newsletter_title_color>#ffffff</newsletter_title_color>
+            </newsletter>
+            <social>
+                <show_social>0</show_social>
+                <social_title>Connect With Us</social_title>
+                <social_title_color>#ffffff</social_title_color>
+            </social>
+        </maintenance_page>
+    </default>
+</config>

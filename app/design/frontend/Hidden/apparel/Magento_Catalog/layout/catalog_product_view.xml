@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<page layout="1column" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <move element="page.main.title" destination="product.info.main" before="-"/>
+        <move element="product.info.stock.sku" destination="product.info.price" after="product.price.final"/>
+        <move element="product.info.review" destination="product.info.main" before="product.info.price"/>
+        <referenceBlock name="product.info.sku" remove="true" />
+
+        <referenceBlock name="product.info.overview" template="Magento_Catalog::product/view/attribute.phtml">
+            <arguments>
+                <argument name="at_label" xsi:type="string">none</argument>
+                <argument name="at_call" xsi:type="string">getShortDescription</argument>
+                <argument name="at_code" xsi:type="string">short_description</argument>
+                <argument name="css_class" xsi:type="string">overview</argument>
+                <argument name="title" translate="true" xsi:type="string">Overview</argument>
+                <argument name="group" xsi:type="string"></argument>
+            </arguments>
+        </referenceBlock>
+
+        <referenceBlock name="product.info.details" template="Milople_ProductTabs::details.phtml" />
+
+        <referenceBlock name="product.info.description">
+            <arguments>
+                <argument name="title" translate="true" xsi:type="string">Details</argument>
+                <argument name="group" xsi:type="string">detailed_info</argument>
+                <argument name="sort_order" xsi:type="string">1</argument>
+            </arguments>
+        </referenceBlock>
+
+        <referenceBlock name="product.attributes">
+            <arguments>
+                <argument name="title" translate="true" xsi:type="string">Additional</argument>
+                <argument name="group" xsi:type="string">detailed_info</argument>
+                <argument name="sort_order" xsi:type="string">50</argument>
+            </arguments>
+        </referenceBlock>
+
+        <referenceBlock name="reviews.tab">
+            <arguments>
+                <argument name="title" translate="true" xsi:type="string">Product Review</argument>
+                <argument name="group" xsi:type="string">detailed_info</argument>
+                <argument name="sort_order" xsi:type="string">100</argument>
+            </arguments>
+        </referenceBlock>
+
+        <move element="product.info.description" destination="product.info.details" />
+        <move element="product.attributes" destination="product.info.details" />
+        <move element="reviews.tab" destination="product.info.details" />
+
+        <referenceContainer name="product.info.media">
+            <block class="Magento\Catalog\Block\Product\View" name="product.labels" template="Magento_Catalog::product/view/productlabels.phtml" after="-" />
+        </referenceContainer>
+
+        <move element="product.info.details" destination="content" after="product.info.media" />
+        <move element="content.aside" destination="content" after="product.info.details" />
+        <referenceContainer name="product.info.details.wrapper" remove="true" />
+        <referenceContainer name="product.info.details.after.wrapper" remove="true" />
+        <referenceContainer name="product.info.description.wrapper" remove="true" />
+        <referenceContainer name="product.attributes.pagebuilder.wrapper" remove="true" />
+    </body>
+</page>

@@ -1,0 +1,26 @@
+.newsletter-checkout-wrapper {
+    background: #fff;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.newsletter-checkout-wrapper input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #ff69b4;
+    margin-right: 12px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.newsletter-checkout-wrapper label {
+    cursor: pointer;
+    font-size: 14px;
+    color: #333;
+    font-weight: 500;
+    line-height: 1.2;
+    user-select: none;
+}

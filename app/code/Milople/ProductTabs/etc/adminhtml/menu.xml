@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!--
+/**
+ *
+ * Milople Technologies Pvt. Ltd.
+ *
+ * Do not edit or add to this file if you wish to upgrade the module to newer
+ * versions in the future. If you wish to customize the module for your
+ * needs please contact us to https://www.milople.com/contact-us.html.
+ *
+ * @category    Ecommerce
+ * @package     Milople_ProductTabs
+ * @author      Milople Technologies
+ * @link        https://www.milople.com/magento-2-product-tabs.html
+ * @copyright   Copyright (c) Milople Technologies Pvt. Ltd.
+ *
+ */
+-->
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Milople_ProductTabs::tab_parent" title="Product Tabs" module="Milople_ProductTabs" sortOrder="10" resource="Milople_ProductTabs::tab_parent" parent="Milople_All::all"/>
+        <add id="Milople_ProductTabs::config" title="Configuration" module="Milople_ProductTabs" sortOrder="5" resource="Milople_ProductTabs::config" parent="Milople_ProductTabs::tab_parent" action="adminhtml/system_config/edit/section/producttabs"/>
+        <add id="Milople_ProductTabs::tab" title="Manage Tabs" module="Milople_ProductTabs" sortOrder="10" resource="Milople_ProductTabs::tab" parent="Milople_ProductTabs::tab_parent" action="producttabs/tab/index"/>
+        <add id="Milople_ProductTabs::template" title="Manage Templates" module="Milople_ProductTabs" sortOrder="20" resource="Milople_ProductTabs::template" parent="Milople_ProductTabs::tab_parent" action="producttabs/template/index"/>
+    </menu>
+</config>

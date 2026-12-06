@@ -1,0 +1,230 @@
+<?php
+/**
+ * Milople Technologies Pvt. Ltd.
+ *
+ * Do not edit or add to this file if you wish to upgrade the module to newer
+ * versions in the future. If you wish to customize the module for your
+ * needs please contact us to https://www.milople.com/contact-us.html.
+ *
+ * @category    Ecommerce
+ * @package     Milople_MaintenancePage
+ * @author      Milople Technologies
+ * @link        https://www.milople.com/magento-2-maintenance-page.html
+ * @copyright   Copyright (c) Milople Technologies Pvt. Ltd.
+ */
+
+/** @var \Milople\MaintenancePage\Helper\Data $milople_helper */
+/** @var \Milople\MaintenancePage\Block\Maintenance $block */
+$milople_helper = $block->milople_getHelper();
+$milople_endDate = $milople_helper->milople_showTimer() ? $milople_helper->milople_getTimerEnds() : $milople_helper->milople_getEndDate();
+$milople_template = $milople_helper->milople_getSelectedTemplate();
+$milople_layout = $milople_helper->milople_getSelectedLayout();
+$milople_logoUrl = $milople_helper->milople_getLogoUrl();
+$milople_socialLinks = $milople_helper->milople_getSocialLinks();
+
+$milople_showTimer = $milople_helper->milople_showTimer();
+$milople_showNewsletter = $milople_helper->milople_showNewsletter();
+$milople_showSocial = $milople_helper->milople_showSocial() && !empty($milople_socialLinks);
+
+$milople_hasRightContent = $milople_showTimer || $milople_showNewsletter || $milople_showSocial;
+?>
+
+<style>
+    :root {
+        --maintenance-bg: <?= $block->escapeHtml($milople_helper->milople_getBgColor()) ?>;
+        --maintenance-text: <?= $block->escapeHtml($milople_helper->milople_getFontColor()) ?>;
+        --timer-title-color: <?= $block->escapeHtml($milople_helper->milople_getTimerTitleColor()) ?>;
+        --newsletter-title-color: <?= $block->escapeHtml($milople_helper->milople_getNewsletterTitleColor()) ?>;
+        --social-title-color: <?= $block->escapeHtml($milople_helper->milople_getSocialTitleColor()) ?>;
+    }
+
+    .milople_timer_section h3 { color: var(--timer-title-color) !important; }
+    .milople_subscription_form h3 { color: var(--newsletter-title-color) !important; }
+    .milople_social_links_section h3 { color: var(--social-title-color) !important; }
+    
+    <?= /* @noEscape */ $milople_helper->milople_getCustomCss() ?>
+
+    .milople_messages { margin-bottom: 1.5rem; }
+    .milople_message {
+        padding: 0.75rem 1rem;
+        font-size: 1.25rem;
+        border-radius: 0.5rem;
+        margin-bottom: 0.5rem;
+        border-left: 4px solid var(--accent-color);
+        background: #fff;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .milople_message-success { border-left-color: #2ecc71; color: #27ae60; }
+    .milople_message-error { border-left-color: #e74c3c; color: #c0392b; }
+    .milople_message-notice { border-left-color: #f1c40f; color: #f39c12; }
+</style>
+
+<div class="milople_background_container">
+    <?php
+    $milople_bgType      = $milople_helper->milople_getBackgroundType();
+    $milople_videoFileUrl = $milople_helper->milople_getBackgroundVideoFileUrl();
+    $milople_videoUrl    = $milople_helper->milople_getBackgroundVideoUrl();
+    ?>
+    <?php if ($milople_bgType == 'video'): ?>
+        <?php if ($milople_videoFileUrl): ?>
+            <video autoplay muted loop playsinline>
+                <source src="<?= $block->escapeUrl($milople_videoFileUrl) ?>" type="video/mp4">
+            </video>
+        <?php elseif ($milople_videoUrl && $milople_helper->milople_isYouTubeVideo($milople_videoUrl) && $milople_videoId = $milople_helper->milople_getYouTubeVideoId($milople_videoUrl)): ?>
+            <iframe src="https://www.youtube.com/embed/<?= $block->escapeHtmlAttr($milople_videoId) ?>?autoplay=1&mute=1&loop=1&playlist=<?= $block->escapeHtmlAttr($milople_videoId) ?>&controls=0&showinfo=0&rel=0&iv_load_policy=3&enablejsapi=1"
+                    frameborder="0"
+                    allow="autoplay; encrypted-media"
+                    allowfullscreen>
+            </iframe>
+        <?php elseif ($milople_videoUrl): ?>
+            <video autoplay muted loop playsinline>
+                <source src="<?= $block->escapeUrl($milople_videoUrl) ?>" type="video/mp4">
+            </video>
+        <?php endif; ?>
+    <?php elseif ($milople_bgType == 'image' && $milople_imageUrl = $milople_helper->milople_getBackgroundImageUrl()): ?>
+        <img src="<?= $block->escapeUrl($milople_imageUrl) ?>" alt="Background">
+    <?php endif; ?>
+    
+    <?php if ($milople_helper->milople_showBackgroundOverlay()): ?>
+        <div class="milople_background_overlay"></div>
+    <?php endif; ?>
+</div>
+
+<div class="Milople_MaintenancePage_wrapper tpl-<?= $block->escapeHtmlAttr($milople_template) ?> layout-<?= $block->escapeHtmlAttr($milople_layout) ?>">
+    <div class="milople_glass_card">
+        <div class="Milople_MaintenancePage_content_wrapper <?= !$milople_hasRightContent ? 'milople_no_right_content' : '' ?>">
+            <div class="Milople_MaintenancePage_left">
+                <?php if ($milople_logoUrl): ?>
+                    <img src="<?= $block->escapeUrl($milople_logoUrl) ?>" alt="Logo" class="Milople_MaintenancePage_logo">
+                <?php endif; ?>
+
+                <h1><?= $block->escapeHtml($milople_helper->milople_getTitle()) ?></h1>
+                <div class="milople_message_text"><?= /* @noEscape */ $milople_helper->milople_getMessage() ?></div>
+
+                <?php
+                $milople_stepsData = (string)$block->milople_getSteps();
+                $milople_steps = !empty(trim($milople_stepsData)) ? explode("\n", $milople_stepsData) : [];
+                ?>
+
+                <div class="Milople_MaintenancePage_message">
+                    <h3><?= $block->escapeHtml($block->milople_getMaintenanceStatusMessage()) ?></h3>
+                </div>
+
+                <?php if (!empty($milople_steps)): ?>
+                <div class="Milople_MaintenancePage_progress">
+                    <h2>Deployment Progress</h2>
+                    <ul>
+                        <?php foreach ($milople_steps as $milople_step): ?>
+                            <?php
+                            $milople_step = trim((string)$milople_step);
+                            if (empty($milople_step)) continue;
+                            $milople_parts = explode('|', $milople_step);
+                            $milople_label = $milople_parts[0] ?? '';
+                            $milople_status = $milople_parts[1] ?? '0';
+                            ?>
+                            <li class="<?= $milople_status == 1 ? 'milople_completed' : 'milople_pending' ?>">
+                                <?= $block->escapeHtml($milople_label) ?>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+                <?php endif; ?>
+            </div>
+
+            <?php if ($milople_hasRightContent): ?>
+            <div class="Milople_MaintenancePage_right">
+                <?php if ($milople_showTimer): ?>
+                <div class="milople_timer_section">
+                    <h3><?= $block->escapeHtml($milople_helper->milople_getTimerTitle()) ?></h3>
+                    <div class="milople_countdown_box" id="maintenance-countdown" 
+                         data-enddate="<?= $block->escapeHtml($milople_endDate) ?>">
+                        <div class="milople_time_segment">
+                            <span id="milople_days">00</span>
+                            <label>Days</label>
+                        </div>
+                        <div class="milople_time_segment">
+                            <span id="milople_hours">00</span>
+                            <label>Hours</label>
+                        </div>
+                        <div class="milople_time_segment">
+                            <span id="milople_minutes">00</span>
+                            <label>Mins</label>
+                        </div>
+                        <div class="milople_time_segment">
+                            <span id="milople_seconds">00</span>
+                            <label>Secs</label>
+                        </div>
+                    </div>
+                </div>
+                <?php endif; ?>
+
+                <?php if ($milople_showNewsletter): ?>
+                <div class="milople_subscription_form">
+                    <?= $block->getChildHtml('messages') ?>
+                    <h3><?= $block->escapeHtml($milople_helper->milople_getNewsletterTitle()) ?></h3>
+                    <form action="<?= $block->escapeUrl($block->getUrl('maintenance/index/subscribe')) ?>" method="post">
+                        <?= $block->getBlockHtml('formkey') ?>
+                        <div class="milople_newsletter_container">
+                            <input type="email" name="email" placeholder="Enter your email address" required>
+                            <button type="submit">
+                                <span>Notify Me</span>
+                                <i class="fa fa-chevron-circle-right"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <?php endif; ?>
+
+                <?php if ($milople_helper->milople_showSocial() && !empty($milople_socialLinks)): ?>
+                <div class="milople_social_links_section">
+                    <h3><?= $block->escapeHtml($milople_helper->milople_getSocialTitle()) ?></h3>
+                    <div class="milople_social_links">
+                        <?php 
+                        $milople_iconMapping = [
+                            'facebook' => 'fa-facebook',
+                            'twitter' => 'fa-twitter',
+                            'linkedin' => 'fa-linkedin',
+                            'google' => 'fa-google-plus',
+                            'youtube' => 'fa-youtube-play',
+                            'instagram' => 'fa-instagram',
+                            'pinterest' => 'fa-pinterest-p'
+                        ];
+                        foreach ($milople_socialLinks as $milople_platform => $milople_data): 
+                            $milople_iconClass = isset($milople_iconMapping[$milople_platform]) ? $milople_iconMapping[$milople_platform] : 'fa-share-alt';
+                        ?>
+                            <a href="<?= $block->escapeUrl($milople_data['url']) ?>" 
+                               target="_blank" 
+                               title="<?= $block->escapeHtml(ucfirst($milople_platform)) ?>" 
+                               class="milople_social_link_icon">
+                                <i class="fa <?= $block->escapeHtmlAttr($milople_iconClass) ?>"></i>
+                            </a>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+                <?php endif; ?>
+            </div>
+            <?php endif; ?>
+        </div>
+
+        <?php if ($milople_footerText = $milople_helper->milople_getFooterText()): ?>
+            <div class="milople_footer_text"><?= /* @noEscape */ $milople_footerText ?></div>
+        <?php endif; ?>
+    </div>
+
+</div>
+
+<script>
+    document.body.classList.add('Milople_MaintenancePage_mode');
+    document.body.classList.add('tpl-<?= $block->escapeHtmlAttr($milople_template) ?>');
+</script>
+
+<script type="text/x-magento-init">
+{
+    "#maintenance-countdown": {
+        "Milople_MaintenancePage/js/countdown": {
+            "remaining": "<?= (int)max(0, $milople_helper->milople_getTimerEndsTimestamp() - $milople_helper->milople_getCurrentTime()) ?>",
+            "baseUrl": "<?= $block->escapeUrl($block->getUrl('')) ?>"
+        }
+    }
+}
+</script>

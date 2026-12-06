@@ -1,0 +1,86 @@
+<?php
+/**
+ *
+ * Milople Technologies Pvt. Ltd.
+ *
+ * Do not edit or add to this file if you wish to upgrade the module to newer
+ * versions in the future. If you wish to customize the module for your
+ * needs please contact us to https://www.milople.com/contact-us.html.
+ *
+ * @category    Ecommerce
+ * @package     Milople_ProductTabs
+ * @author      Milople Technologies
+ * @link        https://www.milople.com/magento-2-product-tabs.html
+ * @copyright   Copyright (c) Milople Technologies Pvt. Ltd.
+ *
+ */
+
+/** @var $block \Magento\Catalog\Block\Product\View\Details */
+$milople_layoutNodes = $block->getGroupChildNames('detailed_info', 'getChildHtml');
+$milople_layout = $block->getLayout();
+$milople_tabHelper = $block->getData('milople_tab_helper');
+$milople_isEnabled = $milople_tabHelper && $milople_tabHelper->milople_isEnabled();
+$milople_layoutType = $milople_isEnabled ? $milople_tabHelper->milople_getLayoutType() : 'tabs';
+$milople_mageInit = ($milople_isEnabled && $milople_layoutType === 'accordion') ? '{"accordion":{"openedState":"active", "collapsible": true, "active": false, "multipleCollapsible": true}}' : '{"tabs":{"openedState":"active", "active": 0}}';
+?>
+<?php if ($milople_layoutNodes): ?>
+    <?php if ($milople_isEnabled): ?>
+        <script>
+            require(['jquery'], function ($) {
+                (function (originalLoad) {
+                    $.fn.load = function (url, data, callback) {
+                        if (typeof url === 'function') {
+                            return this.on('load', url);
+                        }
+                        return originalLoad.apply(this, arguments);
+                    };
+                })($.fn.load);
+            });
+        </script>
+    <?php endif; ?>
+    <div class="product info detailed">
+        <div class="product data items<?= $milople_isEnabled ? ' milople_' . $block->escapeHtmlAttr($milople_layoutType) : '' ?>"
+            data-mage-init='<?= /* @noEscape */ $milople_mageInit ?>'>
+            <?php foreach ($milople_layoutNodes as $milople_name): ?>
+                <?php
+                $milople_html = $milople_layout->renderElement($milople_name);
+                if (!trim($milople_html))
+                    continue;
+                $milople_childBlock = $milople_layout->getBlock($milople_name);
+                $milople_title = $milople_childBlock->getData('title') ?: $milople_name;
+            
+                $milople_alias = $milople_layout->getElementAlias($milople_name);
+                if (!$milople_alias) {
+                    $milople_alias = $milople_name;
+                }
+
+                if ($milople_name === 'reviews.tab' || $milople_alias === 'reviews') {
+                    $milople_label_id = 'tab-label-reviews';
+                    $milople_content_id = 'reviews';
+                } elseif ($milople_name === 'product.info.description' || $milople_alias === 'description') {
+                    $milople_label_id = 'tab-label-description';
+                    $milople_content_id = 'description';
+                } elseif ($milople_name === 'product.attributes' || $milople_alias === 'additional') {
+                    $milople_label_id = 'tab-label-additional';
+                    $milople_content_id = 'additional';
+                } else {
+                    $milople_label_id = 'tab-label-' . $milople_alias;
+                    $milople_content_id = 'tab-content-' . $milople_alias;
+                }
+                ?>
+                <div class="data item title" data-role="collapsible" id="<?= $block->escapeHtmlAttr($milople_label_id) ?>">
+                    <a class="data switch" tabindex="-1" data-toggle="switch"
+                        href="#<?= $block->escapeUrl($milople_content_id) ?>"
+                        id="<?= $block->escapeHtmlAttr($milople_label_id) ?>-title"
+                        title="<?= $block->escapeHtmlAttr($milople_title) ?>">
+                        <?= /* @noEscape */ $milople_title ?>
+                    </a>
+                </div>
+                <div class="data item content" id="<?= $block->escapeHtmlAttr($milople_content_id) ?>" data-role="content"
+                    style="display:none;">
+                    <?= /* @noEscape */ $milople_html ?>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+<?php endif; ?>

@@ -1,0 +1,6 @@
+{
+  "name": "vendor/minitheme",
+  "description": "Simple Magento Mini Theme",
+  "type": "magento2-theme",
+  "version": "1.0.0"
+}

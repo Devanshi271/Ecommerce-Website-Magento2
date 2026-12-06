@@ -1,0 +1,72 @@
+.custom-registration {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 20px;
+    border: 1px solid #ddd;
+    background: #f9f9f9;
+}
+
+.custom-registration h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: bolder;
+}
+
+.custom-registration input[type="text"],
+.custom-registration input[type="password"],
+.custom-registration input[type="email"],
+.custom-registration input[type="file"],
+.custom-registration select,
+.custom-registration textarea {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 12px;
+}
+
+.field-group {
+    margin-bottom: 12px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #007bdb;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #005fa3;
+}
+
+#success-message {
+    display: none;
+    color: green;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.mage-error {
+    color: red;
+    font-size: 12px;
+}
+
+.field-label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.inline-option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 5px;
+    cursor: pointer;
+}
+
+.inline-option input[type="radio"],
+.inline-option input[type="checkbox"] {
+    margin: 0;
+}

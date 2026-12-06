@@ -1,0 +1,49 @@
+<!--@subject {{trans "Header"}} @-->
+<!--@vars {
+"logo_url":"Email Logo Image URL",
+"logo_alt":"Email Logo Alt Text",
+"logo_height":"Email Logo Image Height",
+"logo_width":"Email Logo Image Width",
+"template_styles":"Template CSS"
+} @-->
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="initial-scale=1.0, width=device-width" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <style type="text/css">
+        {{var template_styles|raw}}
+        {{css file="css/email.css"}}
+        /* Ensure alt text is readable and not pink if broken */
+        a.logo img {
+            color: #333333;
+            font-size: 14px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    {{inlinecss file="css/email-inline.css"}}
+
+    <!-- Begin wrapper table -->
+    <table class="wrapper" width="100%">
+        <tr>
+            <td class="wrapper-inner" align="center">
+                <table class="main" align="center">
+                    <tr>
+                        <td class="header">
+                            <a class="logo" href="{{store url=""}}">
+                                <img {{if logo_width}} width="{{var logo_width}}" {{else}} width="180" {{/if}}
+                                     {{if logo_height}} height="{{var logo_height}}" {{/if}}
+                                     src="{{if logo_url}}{{var logo_url}}{{else}}{{store url='media/email/logo/stores/1/Trendora_Logo.png'}}{{/if}}"
+                                     alt="{{var logo_alt}}" border="0" />
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="main-content">
+                            <!-- Begin Content -->

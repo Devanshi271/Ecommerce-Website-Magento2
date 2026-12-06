@@ -1,0 +1,149 @@
+/**
+ *
+ * Milople Technologies Pvt. Ltd.
+ *
+ * Do not edit or add to this file if you wish to upgrade the module to newer
+ * versions in the future. If you wish to customize the module for your
+ * needs please contact us to https://www.milople.com/contact-us.html.
+ *
+ * @category    Ecommerce
+ * @package     Milople_ProductTabs
+ * @author      Milople Technologies
+ * @link        https://www.milople.com/magento-2-product-tabs.html
+ * @copyright   Copyright (c) Milople Technologies Pvt. Ltd.
+ *
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
+
+.product.data.items.milople_accordion>.item.title {
+    width: 100%;
+    margin-bottom: 8px;
+    float: none;
+    position: relative;
+}
+
+.product.data.items.milople_accordion>.item.title:last-of-type {
+    margin-bottom: 0;
+}
+
+.product.data.items.milople_accordion>.item.title>.switch {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: #F6F6F6 !important;
+    color: #333333 !important;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 18px;
+    border: none;
+    width: 100%;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+.product.data.items.milople_accordion>.item.title>.switch:hover,
+.product.data.items.milople_accordion>.item.title.active>.switch {
+    background: #eeeeee !important;
+    padding-bottom: 16px !important;
+}
+
+.product.data.items.milople_accordion>.item.title>.switch::after {
+    content: "\276F";
+    width: 20px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    font-size: 14px;
+}
+
+.product.data.items.milople_accordion>.item.title.active>.switch::after {
+    transform: rotate(90deg);
+}
+
+.product.data.items.milople_accordion>.item.content {
+    float: none;
+    margin: -10px 0 10px 0;
+    padding: 20px;
+    color: rgba(33, 37, 41, 1);
+    background: #ffffff;
+    border-radius: 0 0 5px 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(33, 37, 41, 0.1);
+    border-top: none;
+}
+
+.milople_custom-tabs {
+    padding: 0;
+}
+
+.milople_tab-head {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    background: #F6F6F6;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.milople_tab-head li {
+    padding: 16px 25px;
+    color: #333333;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    transition: background 0.3s;
+}
+
+.milople_tab-head li:hover,
+.milople_tab-head li.active {
+    background: #ffffff;
+    color: #000000;
+}
+
+.milople_tab-body {
+    background: #ffffff;
+    padding: 25px;
+}
+
+.milople_tab-content {
+    color: rgba(33, 37, 41, 0.7);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.milople_tab-content p {
+    margin-bottom: 15px;
+}
+
+.product.data.items.milople_accordion>.item.content p {
+    margin: 0 0 14px;
+    color: rgba(33, 37, 41, 0.7);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.product.data.items.milople_accordion>.item.content p:last-child {
+    margin-bottom: 0;
+}
+
+.product.data.items.milople_accordion>.item.content[aria-hidden="true"] {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .product.data.items.milople_accordion>.item.title>.switch {
+        font-size: 16px;
+        padding: 12px 15px;
+    }
+
+    .product.data.items.milople_accordion>.item.content {
+        padding: 15px;
+    }
+}

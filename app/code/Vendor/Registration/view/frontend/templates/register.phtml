@@ -1,0 +1,95 @@
+<div class="custom-registration">
+
+<h2>Registration Form</h2>
+
+<form id="demo-register-form"
+      action="<?= $block->getUrl('registration/account/save') ?>"
+      method="post"
+      enctype="multipart/form-data"
+      data-mage-init='{"validation":{}}'>
+    <?= $block->getBlockHtml('formkey') ?>
+
+<label class="field-label">Full Name</label>
+<input type="text" name="fullname"
+data-validate="{required:true}" />
+
+<label class="field-label">Contact Number</label>
+<input type="text" name="contact"
+ data-validate='{"required":true,"digits":true,"minlength":10,"maxlength":10}' />
+
+<label class="field-label">Email</label>
+<input type="email" name="email"
+ data-validate="{required:true,'validate-email':true}" />
+
+<div class="field-group">
+    <label class="field-label">Gender</label>
+    <label class="inline-option">
+        <input type="radio" name="gender" value="male"
+               data-validate="{required:true}">
+        <span>Male</span>
+    </label>
+    <label class="inline-option">
+        <input type="radio" name="gender" value="female">
+        <span>Female</span>
+    </label>
+</div>
+
+<div class="field-group">
+    <label class="field-label">Hobbies</label>
+    <label class="inline-option">
+        <input type="checkbox" name="hobbies[]" value="sports">
+        <span>Sports</span>
+    </label>
+    <label class="inline-option">
+        <input type="checkbox" name="hobbies[]" value="music">
+        <span>Music</span>
+    </label>
+    <label class="inline-option">
+        <input type="checkbox" name="hobbies[]" value="reading">
+        <span>Reading</span>
+    </label>
+</div>
+
+<label class="field-label">Profile Image</label>
+<input type="file" name="profile_image" accept="image/*"
+ data-validate="{required:true}" />
+
+<label class="field-label">Password</label>
+<input type="password" id="password" name="password"
+ data-validate="{required:true,'validate-password':true}" />
+
+<label class="field-label">Confirm Password</label>
+<input type="password" name="confirm_password"
+ data-validate="{required:true,'equalTo':'#password'}" />
+
+<label class="field-label">Address</label>
+<textarea name="address"
+ data-validate="{required:true}"></textarea>
+
+<label class="field-label">Country</label>
+<select id="country" name="country" data-validate="{required:true}">
+    <option value="">Select Country</option>
+</select>
+
+<label class="field-label">City</label>
+<select id="city" name="city" data-validate="{required:true}">
+    <option value="">Select City</option>
+</select>
+
+<div class="field-group">
+    <label class="inline-option">
+        <input type="checkbox" name="terms"
+               data-validate="{required:true}">
+        <span>I agree to the Terms & Conditions</span>
+    </label>
+</div>
+
+<button type="submit">Register</button>
+
+</form>
+
+<div id="success-message" style="display:none;color:green;margin-top:15px;">
+    Registration Successful
+</div>
+
+</div>

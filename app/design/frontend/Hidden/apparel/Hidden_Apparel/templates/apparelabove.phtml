@@ -1,0 +1,18 @@
+<?php
+/**
+ * @var $block \Magento\Framework\View\Element\Template
+ */
+$helper = $this->helper('Hidden\Apparel\Helper\Data');
+// Bypassing isHome check for now to ensure visibility while testing
+?>
+<?php echo $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('apparel-above')->toHtml(); ?>
+<div class="page-main">
+    <?php
+    echo $this->getLayout()->createBlock('Magento\Catalog\Block\Product\Widget\NewWidget')
+        ->setData([
+            'display_type' => 'all_products',
+            'products_count' => '10',
+            'template' => 'Magento_Catalog::product/widget/new/content/new_grid.phtml'
+        ])->toHtml();
+    ?>
+</div>

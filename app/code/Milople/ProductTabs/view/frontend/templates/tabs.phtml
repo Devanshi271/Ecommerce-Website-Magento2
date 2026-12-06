@@ -1,0 +1,55 @@
+<?php
+/**
+ *
+ * Milople Technologies Pvt. Ltd.
+ *
+ * Do not edit or add to this file if you wish to upgrade the module to newer
+ * versions in the future. If you wish to customize the module for your
+ * needs please contact us to https://www.milople.com/contact-us.html.
+ *
+ * @category    Ecommerce
+ * @package     Milople_ProductTabs
+ * @author      Milople Technologies
+ * @link        https://www.milople.com/magento-2-product-tabs.html
+ * @copyright   Copyright (c) Milople Technologies Pvt. Ltd.
+ *
+ */
+
+$milople_tabs = $block->milople_getTabs();
+?>
+<?php if (!empty($milople_tabs)): ?>
+
+    <div class="milople_custom-tabs">
+        <ul class="milople_tab-head">
+            <?php foreach ($milople_tabs as $milople_tab): ?>
+                <li><?= $block->escapeHtml($milople_tab['title']); ?></li>
+            <?php endforeach; ?>
+        </ul>
+
+        <div class="milople_tab-body">
+            <?php foreach ($milople_tabs as $milople_tab): ?>
+                <div class="milople_tab-content">
+                    <?= /* @noEscape */ $block->milople_filterContent($milople_tab['content']); ?>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+
+<?php endif; ?>
+
+<script>
+    require(['jquery'], function ($) {
+        $(document).ready(function () {
+
+            $('.milople_tab-head li').click(function () {
+                var milople_index = $(this).index();
+
+                $('.milople_tab-head li').removeClass('active');
+                $(this).addClass('active');
+
+                $('.milople_tab-content').hide().eq(milople_index).show();
+            });
+
+        });
+    });
+</script>

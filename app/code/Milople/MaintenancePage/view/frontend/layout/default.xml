@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Milople Technologies Pvt. Ltd.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="after.body.start">
+            <block class="Magento\Framework\View\Element\Template" name="milople.maintenance.cookie.clear" template="Milople_MaintenancePage::js_clear_cookie.phtml" />
+        </referenceContainer>
+    </body>
+</page>
